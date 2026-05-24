@@ -25,7 +25,7 @@ source:
     sha256: 9047d4453819a4215b7f95f97f38d084fc199a62dc961bce2244a4b0c975304b  # [win]
 
 build:
-  number: 0
+  number: 1
   ignore_prefix_files: true
   binary_relocation: false
   # We are currently unable to select a JDK toolchain for the build.
