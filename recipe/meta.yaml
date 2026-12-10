@@ -79,6 +79,7 @@ test:
   commands:
     - bazel -h
     - bazel version
+    - bazel --version
 
 about:
   home: https://bazel.build/

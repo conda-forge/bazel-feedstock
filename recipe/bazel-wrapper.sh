@@ -1,28 +1,27 @@
 #!/bin/bash
 
-PREFIX_DIR=$(dirname ${BASH_SOURCE})
-# Make PREDIX_DIR absolute
+PREFIX_DIR=$(dirname "${BASH_SOURCE[0]}")
+# Make PREFIX_DIR absolute
 if [[ $(uname) == 'Linux' ]]; then
-  PREFIX_DIR=$(readlink -f ${PREFIX_DIR})
+  PREFIX_DIR=$(readlink -f "${PREFIX_DIR}")
 else
-  cd ${PREFIX_DIR}
-  PREFIX_DIR=$(pwd -P)
-  cd - &>/dev/null
+  PREFIX_DIR=$(cd "${PREFIX_DIR}" && pwd -P)
 fi
 
 # Go one level up
-PREFIX_DIR=$(dirname ${PREFIX_DIR})
+PREFIX_DIR=$(dirname "${PREFIX_DIR}")
 
 # FIXME: Since migrating to gRPC 1.78.0, we are seeing spurious hangs with
 # the client/server setup on macOS. Remove again if those are gone.
+BATCH_ARG=()
 if [[ $(uname) == "Darwin" ]]; then
-  BATCH_ARG="--batch"
+  BATCH_ARG=("--batch")
 fi
 
-if [[ "$*" = *"--version"* ]]; then
-  $PREFIX_DIR/bin/bazel-real ${BATCH_ARG} $*
+if [[ "$#" -eq 1 && "$1" == "--version" ]]; then
+  exec "${PREFIX_DIR}/bin/bazel-real" "$@"
 elif [[ "$*" != *"--output_user_root"* ]]; then
-  $PREFIX_DIR/bin/bazel-real ${BATCH_ARG} --output_user_root ${PREFIX_DIR}/share/bazel $*
+  exec "${PREFIX_DIR}/bin/bazel-real" "${BATCH_ARG[@]}" --output_user_root "${PREFIX_DIR}/share/bazel" "$@"
 else
-  $PREFIX_DIR/bin/bazel-real ${BATCH_ARG} $*
+  exec "${PREFIX_DIR}/bin/bazel-real" "${BATCH_ARG[@]}" "$@"
 fi
