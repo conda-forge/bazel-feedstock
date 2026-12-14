@@ -33,7 +33,7 @@ source:
     sha256: cf2268e306a888ece92c7821de8db7602fd5651ce6ae827de475adb59d5e959e  # [win]
 
 build:
-  number: 0
+  number: 1
   ignore_prefix_files: true
   binary_relocation: false
   # We are currently unable to select a JDK toolchain for the build.
@@ -84,6 +84,7 @@ test:
   commands:
     - bazel -h
     - bazel version
+    - bazel --version
 
 about:
   home: https://bazel.build/
