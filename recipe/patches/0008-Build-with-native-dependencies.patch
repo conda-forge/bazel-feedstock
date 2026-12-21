@@ -12,7 +12,7 @@ Subject: [PATCH 8/8] Build with native dependencies
  5 files changed, 53 insertions(+), 53 deletions(-)
 
 diff --git a/MODULE.bazel b/MODULE.bazel
-index c947f9f7d1..7994d73dbf 100644
+index e4e2003..8f2f2d6 100644
 --- a/MODULE.bazel
 +++ b/MODULE.bazel
 @@ -13,17 +13,17 @@ module(
@@ -65,7 +65,24 @@ index c947f9f7d1..7994d73dbf 100644
  
  # TODO: wyv@ - add remoteapis to the BCR
  bazel_dep(name = "remoteapis", version = "")
-@@ -101,37 +113,6 @@ single_version_override(
+@@ -95,16 +107,6 @@ single_version_override(
+     version = "2.5.2",
+ )
+ 
+-single_version_override(
+-    module_name = "grpc",
+-    patch_strip = 1,
+-    patches = [
+-        # TODO: Remove once grpc is updated to 1.78.0 or later.
+-        "//third_party:grpc-cf-event-engine-layering.patch",
+-    ],
+-    version = "1.76.0.bcr.1",
+-)
+-
+ single_version_override(
+     module_name = "googleapis",
+     patch_strip = 1,
+@@ -119,37 +121,6 @@ single_version_override(
      version = "1.2.1.bcr.1",
  )
  
@@ -103,7 +120,7 @@ index c947f9f7d1..7994d73dbf 100644
  local_path_override(
      module_name = "remoteapis",
      path = "./third_party/remoteapis",
-@@ -184,15 +165,15 @@ maven.install(
+@@ -202,15 +173,15 @@ maven.install(
          "commons-collections:commons-collections:3.2.2",
          "commons-lang:commons-lang:2.6",
          "io.github.java-diff-utils:java-diff-utils:4.12",
