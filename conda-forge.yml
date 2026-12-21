@@ -1,8 +1,8 @@
 bot:
   abi_migration_branches:
-  - 8.x
-  - 7.x
-  - 6.x
+    - 8.x
+    - 7.x
+    - 6.x
   check_solvable: true
 build_platform:
   linux_ppc64le: linux_64

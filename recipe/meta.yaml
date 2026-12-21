@@ -1,4 +1,4 @@
-{% set version = "9.3.3" %}
+{% set version = "9.4.0" %}
 {% set base_url = "https://github.com/bazelbuild/bazel/releases/download" %}
 
 package:
@@ -7,7 +7,7 @@ package:
 
 source:
   - url: {{ base_url }}/{{ version }}/bazel-{{ version }}-dist.zip
-    sha256: d78e9aa4edd22076affca23c04d376a031982d63f75cbee16d0233fe3e848149
+    sha256: 56d5b5ed0f5a3d7abbc4260d011b08fed3f2f48f1e61682cde0630d4cb313bd3
     patches:
       # bazel depends on https://github.com/conda-forge/singlejar-feedstock to build,
       # which patches the same sources; the patches from singlejar should either be
@@ -22,10 +22,10 @@ source:
       - patches/0008-Build-with-native-dependencies.patch                        # [unix]
 
   - url: {{ base_url }}/{{ version }}/bazel-{{ version }}-windows-x86_64.exe  # [win]
-    sha256: 9047d4453819a4215b7f95f97f38d084fc199a62dc961bce2244a4b0c975304b  # [win]
+    sha256: eedf161b141e1ba74122030fc3e2887f704b27020b0a57af9374d85bc0f0240e  # [win]
 
 build:
-  number: 1
+  number: 0
   ignore_prefix_files: true
   binary_relocation: false
   # We are currently unable to select a JDK toolchain for the build.
